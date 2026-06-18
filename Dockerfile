@@ -32,8 +32,7 @@ COPY . /app/
 RUN python generate_datasets.py && \
     python train_equipment.py && \
     python train_crude.py && \
-    python train_bot.py && \
-    python train_ppe.py --quick
+    python train_bot.py
 
 # Grant full read/write permissions for Hugging Face's non-root container user
 RUN chmod -R 777 /app
