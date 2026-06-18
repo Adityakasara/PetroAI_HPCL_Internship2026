@@ -11,12 +11,4 @@ Crude_Advisor_Dataset/
 Equipment_Health_Dataset/
 PPE_Safety_Dataset/
 PetroBot_Dataset/
-*.pt
-*.joblib
-yolov8n.pt
-data/equipment_models.joblib
-data/crude_model.json
-data/petrobot_index.joblib
-data/ppe_best.pt
 data/PPE_Safety_Dataset_Quick/
-static/*.png

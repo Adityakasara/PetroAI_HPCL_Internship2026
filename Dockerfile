@@ -3,8 +3,7 @@ FROM python:3.10-slim
 
 # Set environment variables
 ENV PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1 \
-    PORT=7860
+    PYTHONDONTWRITEBYTECODE=1
 
 # Set the working directory
 WORKDIR /app
@@ -28,20 +27,12 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # Copy the rest of the application files
 COPY . /app/
 
-# Generate datasets and train models dynamically during image build
-RUN python generate_datasets.py && \
-    python train_equipment.py && \
-    python train_crude.py && \
-    python train_bot.py
-
-# Grant full read/write permissions for Hugging Face's non-root container user
-RUN chmod -R 777 /app
-
 # Expose the port the app runs on
-EXPOSE 7860
+EXPOSE 10000
 
 # Command to run the application
 # We use Gunicorn with 1 worker and threads to:
 # 1. Avoid loading multiple heavy PyTorch/YOLO/Prophet models (which would multiply memory usage)
 # 2. Prevent race conditions on the local machines.json file (since SQLite/file locks are not shared across separate worker processes)
-CMD ["gunicorn", "--bind", "0.0.0.0:7860", "--workers", "1", "--threads", "4", "--timeout", "120", "server:app"]
+# 3. Bind dynamically to the port provided by the cloud environment variable ($PORT)
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 server:app"]
