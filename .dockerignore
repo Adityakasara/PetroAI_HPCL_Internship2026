@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.git
+.gitignore
+.streamlit
+.DS_Store
+*.zip
+runs/
+*.log
+static/*.png

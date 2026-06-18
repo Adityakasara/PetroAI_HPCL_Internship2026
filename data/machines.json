@@ -1,0 +1,272 @@
+[
+    {
+        "name": "LPG Pump B",
+        "location": "LPG Unit \u00b7 Pump Bay 3",
+        "status": "good",
+        "message": "Operating normally within nominal parameters. No immediate action required.",
+        "rul": "~30 days",
+        "sensors": {
+            "temperature": {
+                "val": 90.53,
+                "unit": "\u00b0C",
+                "min": 80.0,
+                "max": 100.0,
+                "threshold": 120.0,
+                "pin": "AI-01-T",
+                "serial": "SN-TMP-1029"
+            },
+            "vibration": {
+                "val": 2.47,
+                "unit": "mm/s",
+                "min": 1.5,
+                "max": 3.5,
+                "threshold": 4.5,
+                "pin": "AI-01-V",
+                "serial": "SN-VIB-3842"
+            },
+            "pressure": {
+                "val": 4.26,
+                "unit": "bar",
+                "min": 4.0,
+                "max": 4.5,
+                "threshold": 5.5,
+                "pin": "AI-01-P",
+                "serial": "SN-PRS-9840"
+            },
+            "speed": {
+                "val": 2974,
+                "unit": "RPM",
+                "min": 2900.0,
+                "max": 3050.0,
+                "threshold": 3200.0,
+                "pin": "AI-01-S",
+                "serial": "SN-SPD-2041"
+            }
+        }
+    },
+    {
+        "name": "Vacuum Column",
+        "location": "VDU Unit \u00b7 Main Column",
+        "status": "good",
+        "message": "Operating normally within nominal parameters. No immediate action required.",
+        "rul": "~30 days",
+        "sensors": {
+            "temperature": {
+                "val": 100.72,
+                "unit": "\u00b0C",
+                "min": 90.0,
+                "max": 110.0,
+                "threshold": 130.0,
+                "pin": "AI-02-T",
+                "serial": "SN-TMP-8839"
+            },
+            "vibration": {
+                "val": 1.76,
+                "unit": "mm/s",
+                "min": 1.0,
+                "max": 2.5,
+                "threshold": 3.0,
+                "pin": "AI-02-V",
+                "serial": "SN-VIB-1092"
+            },
+            "pressure": {
+                "val": 8.96,
+                "unit": "bar",
+                "min": 8.0,
+                "max": 10.0,
+                "threshold": 11.5,
+                "pin": "AI-02-P",
+                "serial": "SN-PRS-2281"
+            },
+            "speed": {
+                "val": 1454,
+                "unit": "RPM",
+                "min": 1400.0,
+                "max": 1500.0,
+                "threshold": 1600.0,
+                "pin": "AI-02-S",
+                "serial": "SN-SPD-7731"
+            }
+        }
+    },
+    {
+        "name": "Compressor C2",
+        "location": "HDS Unit \u00b7 Compressor House",
+        "status": "danger",
+        "message": "Critical threshold exceeded on Temperature, Vibration. Immediate maintenance required.",
+        "rul": "~1-2 days",
+        "sensors": {
+            "temperature": {
+                "val": 113.92,
+                "unit": "\u00b0C",
+                "min": 85.0,
+                "max": 105.0,
+                "threshold": 110.0,
+                "pin": "AI-03-T",
+                "serial": "SN-TMP-4820"
+            },
+            "vibration": {
+                "val": 4.0,
+                "unit": "mm/s",
+                "min": 1.2,
+                "max": 3.0,
+                "threshold": 3.5,
+                "pin": "AI-03-V",
+                "serial": "SN-VIB-5520"
+            },
+            "pressure": {
+                "val": 7.24,
+                "unit": "bar",
+                "min": 7.0,
+                "max": 7.5,
+                "threshold": 8.0,
+                "pin": "AI-03-P",
+                "serial": "SN-PRS-1094"
+            },
+            "speed": {
+                "val": 2800,
+                "unit": "RPM",
+                "min": 2750.0,
+                "max": 2850.0,
+                "threshold": 2900.0,
+                "pin": "AI-03-S",
+                "serial": "SN-SPD-3829"
+            }
+        }
+    },
+    {
+        "name": "Feed Pump A",
+        "location": "CDU Unit \u00b7 Pump Room 1",
+        "status": "danger",
+        "message": "Critical threshold exceeded on Temperature, Vibration. Immediate maintenance required.",
+        "rul": "~1-2 days",
+        "sensors": {
+            "temperature": {
+                "val": 98.29,
+                "unit": "\u00b0C",
+                "min": 75.0,
+                "max": 85.0,
+                "threshold": 95.0,
+                "pin": "AI-04-T",
+                "serial": "SN-TMP-9941"
+            },
+            "vibration": {
+                "val": 4.89,
+                "unit": "mm/s",
+                "min": 1.0,
+                "max": 2.2,
+                "threshold": 3.0,
+                "pin": "AI-04-V",
+                "serial": "SN-VIB-4829"
+            },
+            "pressure": {
+                "val": 4.19,
+                "unit": "bar",
+                "min": 4.0,
+                "max": 4.4,
+                "threshold": 5.0,
+                "pin": "AI-04-P",
+                "serial": "SN-PRS-3029"
+            },
+            "speed": {
+                "val": 2985,
+                "unit": "RPM",
+                "min": 2950.0,
+                "max": 3020.0,
+                "threshold": 3100.0,
+                "pin": "AI-04-S",
+                "serial": "SN-SPD-8291"
+            }
+        }
+    },
+    {
+        "name": "Crude Heater",
+        "location": "CDU Unit \u00b7 Furnace Area",
+        "status": "danger",
+        "message": "Critical threshold exceeded on Temperature, Vibration. Immediate maintenance required.",
+        "rul": "~1-2 days",
+        "sensors": {
+            "temperature": {
+                "val": 109.1,
+                "unit": "\u00b0C",
+                "min": 85.0,
+                "max": 95.0,
+                "threshold": 105.0,
+                "pin": "AI-05-T",
+                "serial": "SN-TMP-4821"
+            },
+            "vibration": {
+                "val": 3.54,
+                "unit": "mm/s",
+                "min": 0.8,
+                "max": 1.8,
+                "threshold": 2.5,
+                "pin": "AI-05-V",
+                "serial": "SN-VIB-9920"
+            },
+            "pressure": {
+                "val": 3.5,
+                "unit": "bar",
+                "min": 3.2,
+                "max": 3.8,
+                "threshold": 4.5,
+                "pin": "AI-05-P",
+                "serial": "SN-PRS-8819"
+            },
+            "speed": {
+                "val": 3007,
+                "unit": "RPM",
+                "min": 2980.0,
+                "max": 3030.0,
+                "threshold": 3100.0,
+                "pin": "AI-05-S",
+                "serial": "SN-SPD-1920"
+            }
+        }
+    },
+    {
+        "name": "HDS Reactor",
+        "location": "HDS Unit \u00b7 Reactor Section",
+        "status": "danger",
+        "message": "Critical threshold exceeded on Temperature, Vibration. Immediate maintenance required.",
+        "rul": "~1-2 days",
+        "sensors": {
+            "temperature": {
+                "val": 128.1,
+                "unit": "\u00b0C",
+                "min": 90.0,
+                "max": 150.0,
+                "threshold": 120.0,
+                "pin": "AI-99-T",
+                "serial": "SN-TEM-9540"
+            },
+            "vibration": {
+                "val": 4.72,
+                "unit": "mm/s",
+                "min": 1.5,
+                "max": 2.6,
+                "threshold": 3.5,
+                "pin": "AI-06-V",
+                "serial": "SN-VIB-2241"
+            },
+            "pressure": {
+                "val": 6.05,
+                "unit": "bar",
+                "min": 5.8,
+                "max": 6.3,
+                "threshold": 7.0,
+                "pin": "AI-06-P",
+                "serial": "SN-PRS-4482"
+            },
+            "speed": {
+                "val": 2755,
+                "unit": "RPM",
+                "min": 2700.0,
+                "max": 2800.0,
+                "threshold": 2900.0,
+                "pin": "AI-06-S",
+                "serial": "SN-SPD-2291"
+            }
+        }
+    }
+]

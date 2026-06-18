@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  petroai:
+    build: .
+    image: petroai:latest
+    container_name: petroai-app
+    ports:
+      - "5001:7860"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

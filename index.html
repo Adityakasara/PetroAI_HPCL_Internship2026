@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetroAI — HPCL Operations Intelligence</title>
+  <meta name="description"
+    content="Smart operations assistant for HPCL — equipment alerts, safety compliance, crude oil buying advisor, and knowledge assistant." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ══════════ LOGIN SCREEN ══════════ -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-bg">
+      <div class="login-orb orb1"></div>
+      <div class="login-orb orb2"></div>
+      <div class="login-orb orb3"></div>
+    </div>
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="login-logo-icon">⛽</div>
+        <div class="login-logo-text">
+          <span class="login-brand">PetroAI</span>
+          <span class="login-brand-sub">HPCL Operations Intelligence</span>
+        </div>
+      </div>
+      <div class="login-form">
+        <div class="login-field">
+          <label for="login-user">Admin ID</label>
+          <div class="login-input-wrap">
+            <svg class="login-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <input type="text" id="login-user" placeholder="Enter admin ID" value="admin" autocomplete="username" />
+          </div>
+        </div>
+        <div class="login-field">
+          <label for="login-pass">Password</label>
+          <div class="login-input-wrap">
+            <svg class="login-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <input type="password" id="login-pass" placeholder="Enter password" value="hpcl2026"
+              autocomplete="current-password" />
+          </div>
+        </div>
+        <div id="login-error" class="login-error" style="display:none">Invalid credentials. Try again.</div>
+        <button class="login-btn" id="loginBtn" onclick="doLogin()">
+          <span>Sign In</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
+        <div class="login-hint">Default: admin / hpcl2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ DASHBOARD (hidden until login) ══════════ -->
+  <div class="app-shell" id="appShell" style="display:none">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">⛽</div>
+        <div>
+          <div class="brand-name">PetroAI</div>
+          <div class="brand-sub">HPCL · Operations</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="home" onclick="go('home',this)">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          Dashboard
+        </button>
+        <button class="nav-btn" data-tab="equipment" onclick="go('equipment',this)">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          Machines
+          <span class="nav-badge danger">2</span>
+        </button>
+        <button class="nav-btn" data-tab="safety" onclick="go('safety',this)">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          Safety
+        </button>
+        <button class="nav-btn" data-tab="crude" onclick="go('crude',this)">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+          Crude Advisor
+        </button>
+        <button class="nav-btn" data-tab="bot" onclick="go('bot',this)">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          PetroBot
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="logout-btn" onclick="doLogout()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          Sign Out
+        </button>
+        <div class="user-pill">
+          <div class="user-dp">AD</div>
+          <div>
+            <div class="user-name">Aditya</div>
+            <div class="user-role">Admin · AI/ML Intern</div>
+          </div>
+          <div class="online-dot"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Main ── -->
+    <div class="main">
+
+      <header class="header">
+        <div>
+          <h1 class="header-title" id="hdr-title">Good evening 👋</h1>
+          <p class="header-sub" id="hdr-sub">Here's what needs your attention today</p>
+        </div>
+        <div class="header-right">
+          <div class="live-pill"><span class="blink"></span> Live</div>
+          <div class="time-label" id="time-label"></div>
+        </div>
+      </header>
+
+      <!-- ════════ HOME ════════ -->
+      <section class="page active" id="page-home">
+
+
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(255,122,0,.1); color: var(--accent);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </div>
+            <div>
+              <div class="stat-value" id="home-monitored-count">6</div>
+              <div class="stat-label">Machines Monitored</div>
+            </div>
+            <div class="stat-tag danger" id="home-critical-badge">2 Critical</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(16,185,129,.1); color: var(--green);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div>
+              <div class="stat-value">74%</div>
+              <div class="stat-label">Safety Compliance</div>
+            </div>
+            <div class="stat-tag warn">Below 95%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(59,130,246,.1); color: var(--blue);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+            </div>
+            <div>
+              <div class="stat-value" id="home-crude-price">$82.40</div>
+              <div class="stat-label">Brent Crude / barrel</div>
+            </div>
+            <div class="stat-tag good">Buy Soon</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(255,122,0,.1); color: var(--accent);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <div>
+              <div class="stat-value">Active</div>
+              <div class="stat-label">Refinery Assistant</div>
+            </div>
+            <div class="stat-tag neutral">PetroBot</div>
+          </div>
+        </div>
+
+        <!-- Operations Quick Deck -->
+        <div class="quick-deck-section" style="margin-top: 16px;">
+          <h2 class="section-title">Operations Quick Deck</h2>
+          <div class="quick-deck-grid">
+            <div class="quick-card" onclick="go('equipment', document.querySelector('[data-tab=equipment]'))">
+              <div class="quick-card-icon" style="background: rgba(255,122,0,.1); color: var(--accent);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24">
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+              </div>
+              <div class="quick-card-info">
+                <h3>Machines Monitor</h3>
+                <p>Track real-time IoT sensor telemetry and AI anomalies</p>
+              </div>
+              <div class="quick-card-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="quick-card" onclick="go('safety', document.querySelector('[data-tab=safety]'))">
+              <div class="quick-card-icon" style="background: rgba(16,185,129,.1); color: var(--green);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <div class="quick-card-info">
+                <h3>Safety Scanner</h3>
+                <p>Run computer vision PPE checks on uploaded worker photos</p>
+              </div>
+              <div class="quick-card-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="quick-card" onclick="go('crude', document.querySelector('[data-tab=crude]'))">
+              <div class="quick-card-icon" style="background: rgba(59,130,246,.1); color: var(--blue);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </div>
+              <div class="quick-card-info">
+                <h3>Crude Advisor</h3>
+                <p>Model forecasts & market shock pricing simulators</p>
+              </div>
+              <div class="quick-card-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="quick-card" onclick="go('bot', document.querySelector('[data-tab=bot]'))">
+              <div class="quick-card-icon" style="background: rgba(167,139,250,.1); color: #a78bfa;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+              <div class="quick-card-info">
+                <h3>PetroBot AI</h3>
+                <p>Query OISD guidelines & plant regulations in plain text</p>
+              </div>
+              <div class="quick-card-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; margin-top:16px;">
+          <div class="recent-alerts">
+            <h2 class="section-title">Recent Alerts & System Logs</h2>
+            <div class="alert-list">
+              <div class="al-item critical"><span class="al-dot"></span>
+                <div><strong>LPG Pump B</strong> — likely to fail within 2 days. Immediate attention needed.<span
+                    class="al-time">9 min ago</span></div>
+              </div>
+              <div class="al-item critical"><span class="al-dot"></span>
+                <div><strong>Vacuum Column</strong> — unusual vibration detected. Schedule inspection.<span
+                    class="al-time">34 min ago</span></div>
+              </div>
+              <div class="al-item warn"><span class="al-dot warn"></span>
+                <div><strong>Unit 3</strong> — only 68% of workers wearing full safety gear this shift.<span
+                    class="al-time">2 hrs ago</span></div>
+              </div>
+              <div class="al-item info"><span class="al-dot info"></span>
+                <div><strong>Crude prices</strong> — expected to rise ~$2 next week. Consider buying soon.<span
+                    class="al-time">3 hrs ago</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="widget" style="display:flex; flex-direction:column; justify-content:center;">
+            <div class="widget-hdr">
+              <h2>Refinery Operations Deck</h2>
+            </div>
+            <div class="circular-gauge-container">
+              <div class="circular-gauge-item">
+                <div class="circ-gauge" id="gauge-throughput" data-val="84%" style="--p: 84%;"></div>
+                <span class="circ-label">Throughput</span>
+              </div>
+              <div class="circular-gauge-item">
+                <div class="circ-gauge" id="gauge-steam" data-val="76%" style="--p: 76%;"></div>
+                <span class="circ-label">Steam Flow</span>
+              </div>
+              <div class="circular-gauge-item">
+                <div class="circ-gauge" id="gauge-storage" data-val="92%" style="--p: 92%;"></div>
+                <span class="circ-label">Storage</span>
+              </div>
+            </div>
+            <div class="analysis-note" style="margin-top:14px; font-size:11px; text-align:center;">
+              💡 Plant average operational health: <strong id="home-avg-health">84% Optimal</strong>. Alerts generated for anomalous
+              elements.
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ════════ MACHINES ════════ -->
+      <section class="page" id="page-equipment">
+
+        <div class="page-topbar">
+          <p class="page-intro">Real-time condition monitoring and anomaly detection for critical refinery assets —
+            temperature, pressure, vibration, and speed.</p>
+          <button class="add-sensor-btn" onclick="openSensorModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Add Sensor
+          </button>
+        </div>
+
+        <div class="machines-grid"></div>
+      </section>
+
+      <!-- ════════ SAFETY ════════ -->
+      <section class="page" id="page-safety">
+
+        <p class="page-intro">Upload any site photo to detect personnel on site and verify helmet, high-visibility vest,
+          and safety shoes compliance in real-time.</p>
+
+        <div class="safety-layout">
+          <div class="upload-col">
+            <div class="dropzone" id="dropzone" onclick="document.getElementById('imgIn').click()"
+              ondragover="ev(event)" ondrop="drop(event)">
+              <input type="file" id="imgIn" accept="image/*" style="display:none" onchange="uploadImg(event)" />
+              <div class="dz-inner" id="dz-inner">
+                <div class="dz-icon">📸</div>
+                <p>Drop a photo here, or tap to upload</p>
+                <small>Any site photo works — JPG or PNG</small>
+              </div>
+              <canvas id="ppe-canvas" style="display:none;max-width:100%;border-radius:10px;"></canvas>
+            </div>
+            <div class="demo-row">
+              <span>Try a demo:</span>
+              <button class="demo-btn" onclick="demoImg(1)">Pump Room</button>
+              <button class="demo-btn" onclick="demoImg(2)">Construction</button>
+              <button class="demo-btn" onclick="demoImg(3)">Control Room</button>
+            </div>
+          </div>
+
+          <div class="results-col">
+            <div class="compliance-card" id="compCard">
+              <div class="cc-score-wrap">
+                <div class="cc-score" id="cc-score">—</div>
+                <div class="cc-score-label">workers compliant</div>
+              </div>
+              <div class="cc-verdict" id="cc-verdict">Upload a photo or try a demo to analyze safety compliance.</div>
+              <div class="cc-breakdown">
+                <div class="cc-row"><span>👷 Workers detected</span><strong id="cc-total">0</strong></div>
+                <div class="cc-row ok"><span>✅ Fully geared</span><strong id="cc-pass">0</strong></div>
+                <div class="cc-row fail"><span>❌ Missing gear</span><strong id="cc-fail">0</strong></div>
+              </div>
+            </div>
+            <div class="workers-list" id="workersList">
+              <h3>Who's wearing what</h3>
+              <div class="workers-empty">Upload a photo to see detailed results</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="widget" style="margin-top:1.5rem">
+          <div class="widget-hdr">
+            <h2>How compliance looked this week</h2>
+          </div>
+          <div class="chart-container" style="height:200px">
+            <canvas id="ppeWeek"></canvas>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ════════ CRUDE ════════ -->
+      <section class="page" id="page-crude">
+
+        <p class="page-intro">Procurement planning optimization using predictive pricing models and market scenario
+          simulations.</p>
+
+        <div class="reco-card" id="recoCard">
+          <div class="reco-left">
+            <div class="radial-gauge-container">
+              <div class="radial-gauge">
+                <div class="radial-gauge-fill" id="crudeGaugeFill"></div>
+                <div class="radial-gauge-needle" id="crudeGaugeNeedle"></div>
+              </div>
+              <div class="radial-gauge-value" id="crudeGaugeValue">BUY</div>
+            </div>
+            <div class="reco-text">
+              <div class="reco-verdict" id="reco-verdict"
+                style="font-family: var(--font-title); font-weight: 800; color: var(--green);">Good time to buy</div>
+              <div class="reco-reason" id="reco-reason">Prices are expected to rise over the next 7–10 days. If you need
+                to place an order, doing it in the next 2–3 days will likely save money.</div>
+            </div>
+          </div>
+          <div class="reco-right">
+            <div class="reco-price-block">
+              <div class="rp-label">Brent Crude today</div>
+              <div class="rp-val" id="crudeCurrentPriceVal">$82.40 <span>/barrel</span></div>
+            </div>
+            <div class="reco-price-block up">
+              <div class="rp-label" id="forecastLabel">Expected in 7 days</div>
+              <div class="rp-val up" id="crudeForecastPriceVal">$84.10 <span>↑</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:16px;">
+          <div class="widget">
+            <div class="widget-hdr">
+              <h2 style="font-family: var(--font-title); font-weight: 700;">Price Trend — Past 30 Days + Projected
+                Forecast</h2>
+              <div class="chart-key">
+                <span class="ck-line blue"></span> Actual
+                <span class="ck-line orange" style="margin-left:12px"></span> Forecast
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="priceChart"></canvas>
+            </div>
+
+            <div class="horizon-row" style="margin-top:14px; justify-content:center;">
+              <span>Forecast horizon:</span>
+              <button class="hz active" onclick="setHz(7,this)">7 days</button>
+              <button class="hz" onclick="setHz(14,this)">14 days</button>
+              <button class="hz" onclick="setHz(30,this)">30 days</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="widget">
+              <div class="widget-hdr">
+                <h2>Market Shock Simulator</h2>
+              </div>
+              <div class="shock-grid">
+                <button class="shock-btn active" id="shock-reset" onclick="triggerMarketShock('reset', this)">🟢
+                  Normal</button>
+                <button class="shock-btn" id="shock-opec" onclick="triggerMarketShock('opec_cut', this)">🛢️ OPEC
+                  Cut</button>
+                <button class="shock-btn" id="shock-geo" onclick="triggerMarketShock('geopolitical', this)">🌍 War
+                  Risk</button>
+              </div>
+              <button class="shock-btn" style="width:100%; margin-top:4px;" id="shock-reserve"
+                onclick="triggerMarketShock('reserve_release', this)">🇺🇸 SPR Release</button>
+              <div class="analysis-note" id="shockAnalysisNote" style="font-size:11.5px; margin-top:10px;">💡 Baseline
+                trading conditions active. No severe OPEC or shipping supply constraints.</div>
+            </div>
+
+            <div class="widget">
+              <div class="widget-hdr">
+                <h2>Refinery Technical Indicators</h2>
+              </div>
+              <div class="indicator-row-layout">
+                <div class="indicator-pill"><span class="indicator-label">10-Day SMA</span><span class="indicator-val"
+                    id="sma10Val">$81.80</span></div>
+                <div class="indicator-pill"><span class="indicator-label">30-Day SMA</span><span class="indicator-val"
+                    id="sma30Val">$80.40</span></div>
+              </div>
+              <div class="indicator-row-layout" style="margin-top:8px;">
+                <div class="indicator-pill"><span class="indicator-label">RSI (14)</span><span
+                    class="indicator-val bull" id="rsiVal">64.5 (Bull)</span></div>
+                <div class="indicator-pill"><span class="indicator-label">Signal</span><span class="indicator-val bull"
+                    id="techSignalVal">STRONG BUY</span></div>
+              </div>
+              <div class="indicator-row-layout" style="margin-top:8px;">
+                <div class="indicator-pill"><span class="indicator-label">Best Buy Target</span><span
+                    class="indicator-val" id="bestDipPriceVal">—</span></div>
+                <div class="indicator-pill"><span class="indicator-label">Procure Window</span><span
+                    class="indicator-val" id="bestBuyWindowVal">—</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ════════ PETROBOT ════════ -->
+      <section class="page" id="page-bot">
+        <div class="bot-layout">
+
+          <div class="bot-sidebar">
+            <div class="bot-sidebar-title">Past questions</div>
+            <div class="bsh active">Storage tank inspection rules</div>
+            <div class="bsh">Pipeline pressure limits</div>
+            <div class="bsh">Fire safety in pump areas</div>
+            <div class="bsh">Maintenance permit process</div>
+            <div class="bot-docs">
+              <div class="bd-title">Knowledge base</div>
+              <div class="bd-item">📄 OISD-118 · Storage Tanks</div>
+              <div class="bd-item">📄 OISD-141 · Pipelines</div>
+              <div class="bd-item">📄 API 510 · Pressure Vessels</div>
+              <div class="bd-item">📄 API 570 · Piping</div>
+              <div class="bd-item">📄 OISD-116 · Fire Protection</div>
+            </div>
+          </div>
+
+          <div class="bot-chat">
+            <div class="messages" id="messages">
+              <div class="msg bot">
+                <div class="msg-dp bot-dp">P</div>
+                <div class="bubble">
+                  <p>Hi! I'm PetroBot 👋</p>
+                  <p>I've read through all the major OISD safety standards and petroleum inspection rules. Ask me
+                    anything — in plain English is fine.</p>
+                  <div class="bubble-src">Trained on OISD + API safety standards</div>
+                </div>
+              </div>
+              <div class="msg user">
+                <div class="bubble user-bubble">How often do storage tanks need to be inspected?</div>
+                <div class="msg-dp user-dp">A</div>
+              </div>
+              <div class="msg bot">
+                <div class="msg-dp bot-dp">P</div>
+                <div class="bubble">
+                  <p>For aboveground petroleum storage tanks, the rules say:</p>
+                  <ul>
+                    <li><strong>External inspection</strong> — every 5 years (rust, leaks, damage)</li>
+                    <li><strong>Internal inspection</strong> — every 10 years (floor, walls, full scan)</li>
+                    <li><strong>Foundation check</strong> — with every internal inspection</li>
+                  </ul>
+                  <p>If it stores petrol or flammable products, corrosion history may require more frequent checks.</p>
+                  <div class="bubble-src">📄 OISD Standard 118 · Section 6.2</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-bottom">
+              <div class="suggestions">
+                <button class="sug" onclick="presend(this)">Min wall thickness for a 6-inch pipeline?</button>
+                <button class="sug" onclick="presend(this)">What PPE is needed in H₂S areas?</button>
+                <button class="sug" onclick="presend(this)">Compressor service intervals?</button>
+              </div>
+              <div class="input-row">
+                <textarea id="qInput" placeholder="Ask PetroBot anything..." rows="1" onkeydown="chatKey(event)"
+                  oninput="grow(this)"></textarea>
+                <button class="send-btn" onclick="sendQ()" id="sendBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ════════ PETROBOT INDEXER ════════ -->
+      <section class="page" id="page-train">
+        <p class="page-intro">Update and manage PetroBot's knowledge base. Extract, parse, and index safety regulations,
+          OISD refinery guidelines, and operations logs to enable accurate search and answers.</p>
+
+        <div class="training-grid">
+          <div class="train-card">
+            <h2 class="section-title">Indexer Configuration</h2>
+            <div class="hyperparams-row">
+              <div style="flex: 1.5;">
+                <label>Target Corpus</label>
+                <select id="train-dataset" disabled
+                  style="background: rgba(30,34,64,.5); opacity: 0.8; cursor: not-allowed;">
+                  <option value="Safety Audit Logs">Safety Audit Logs (14,447 logs)</option>
+                </select>
+              </div>
+              <div>
+                <label>Max Features</label>
+                <input type="number" id="train-epochs" value="10000" min="1000" max="50000" step="1000" />
+              </div>
+            </div>
+            <div class="hyperparams-row">
+              <div style="flex: 1;">
+                <label>Vectorizer Algorithm</label>
+                <select id="train-backbone" disabled
+                  style="background: rgba(30,34,64,.5); opacity: 0.8; cursor: not-allowed;">
+                  <option value="TF-IDF">TF-IDF Vectorizer</option>
+                  <option value="BM25">BM25 Search Index</option>
+                </select>
+              </div>
+              <div style="flex: 1;">
+                <label>Stop Words Removal</label>
+                <select id="train-optimizer" disabled
+                  style="background: rgba(30,34,64,.5); opacity: 0.8; cursor: not-allowed;">
+                  <option value="English">English Corpus Default</option>
+                </select>
+              </div>
+            </div>
+            <button class="train-btn" id="startTrainBtn" onclick="triggerModelTraining()">
+              🚀 Start Real-Time Indexing Process
+            </button>
+
+            <div class="drawer-section-title" style="margin-top:20px;">Live Output Terminal Logs</div>
+            <div class="train-terminal" id="trainTerminal">
+              <div class="log-line system">Terminal online. Click 'Start Indexing Process' to vectorise OISD corpus.
+              </div>
+            </div>
+          </div>
+
+          <div class="train-card" style="display:flex; flex-direction:column; gap:16px;">
+            <h2 class="section-title">Current Index Statistics</h2>
+            <div class="index-stats-panel"
+              style="background: rgba(16,24,64,0.3); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;">
+              <div style="border-right: 1px solid rgba(255,255,255,0.05); padding-right: 10px;">
+                <div style="font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px;">
+                  Total Documents</div>
+                <div id="stats-total-docs"
+                  style="font-size: 20px; font-weight: 700; color: var(--blue); font-family: var(--font-title); margin-top: 4px;">
+                  —</div>
+              </div>
+              <div style="padding-left: 10px;">
+                <div style="font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px;">
+                  Vocabulary Size</div>
+                <div id="stats-vocab-size"
+                  style="font-size: 20px; font-weight: 700; color: var(--green); font-family: var(--font-title); margin-top: 4px;">
+                  —</div>
+              </div>
+              <div
+                style="grid-column: span 2; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 10px; color: var(--text3);">Last Index Refresh:</span>
+                <strong id="stats-last-trained"
+                  style="font-size: 11px; color: var(--text2); font-family: var(--font-mono);">—</strong>
+              </div>
+            </div>
+
+            <h2 class="section-title">Index Search Validation (PetroBot)</h2>
+            <div class="inference-test-box-repurposed"
+              style="background: rgba(20,24,56,0.25); border: 1px dashed var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+              <p style="font-size: 11.5px; color: var(--text2); margin: 0;">Validate the compiled search index database
+                instantly:</p>
+              <div style="display: flex; gap: 8px;">
+                <input type="text" id="indexer-test-query" placeholder="Type query (e.g. wall thickness, pipeline)..."
+                  style="flex: 1; background: rgba(10,14,40,0.6); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 8px 12px; font-size: 12px;"
+                  onkeydown="if(event.key==='Enter') runIndexerSearchTest()" />
+                <button class="train-btn" style="margin: 0; padding: 0 16px; font-size: 11.5px; width: auto;"
+                  onclick="runIndexerSearchTest()">Search</button>
+              </div>
+              <div id="indexer-search-result"
+                style="background: rgba(10,14,40,0.4); border-radius: 8px; border: 1px solid rgba(255,255,255,0.02); padding: 12px; font-size: 11.5px; color: var(--text2); line-height: 1.5; min-height: 90px; max-height: 140px; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; text-align: left;">
+                <div style="text-align: center; color: var(--text3);">Enter a search term above to test query matching.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /main -->
+
+  </div><!-- /app-shell -->
+
+  <!-- ══════════ TELEMETRY DRAWER OVERLAY ══════════ -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeTelemetryDrawer()"></div>
+  <div class="drawer" id="telemetryDrawer">
+    <div class="drawer-header">
+      <h2 id="drawerMachineName">Machine Telemetry Details</h2>
+      <button class="drawer-close" onclick="closeTelemetryDrawer()">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section-title" id="drawerMachineLocation">Location: VDU Unit</div>
+      <div class="drawer-live-grid" id="drawerLiveGrid"
+        style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; margin-bottom: 10px;">
+        <!-- Live sensor readings are rendered here -->
+      </div>
+
+      <div class="drawer-section-title">Live 2s Telemetry Stream</div>
+      <div class="telemetry-chart-container">
+        <canvas id="drawerTelemetryChart"></canvas>
+      </div>
+      <div id="drawerAlertContainer"></div>
+
+      <div class="drawer-section-title"
+        style="margin-top:10px; display: flex; justify-content: space-between; align-items: center;">
+        <span>Alert Threshold Settings</span>
+        <button class="add-sensor-btn" onclick="openSensorModalForCurrentMachine()"
+          style="padding: 4px 8px; font-size: 11px; height: 24px; margin: 0; line-height: 1; box-shadow: none;">+ Add
+          Sensor</button>
+      </div>
+      <div class="threshold-form" id="drawerThresholdForm">
+        <!-- Dynamically generated rows of thresholds -->
+      </div>
+
+      <div class="drawer-section-title" style="margin-top:10px;">Anomaly Detection Baseline</div>
+      <button class="train-btn" style="background: var(--hpcl-navy);" onclick="triggerModelRecalibration()">
+        🔄 Calibrate Normal Baseline Parameters
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════ ADD SENSOR MODAL ══════════ -->
+  <div class="modal-overlay" id="sensorModal" style="display:none" onclick="closeSensorModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Add New Sensor</h2>
+        <button class="modal-close" onclick="closeSensorModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-field">
+          <label>Machine Name</label>
+          <select id="sensor-machine" onchange="autoFillLocation(this.value)"
+            style="width: 100%; padding: 10px; background: rgba(30,34,64,.5); border: 1px solid var(--border); border-radius: var(--radius-sm); color: white; font-family: var(--font);">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+        <div class="modal-field">
+          <label>Location</label>
+          <input type="text" id="sensor-location" readonly style="background: rgba(30,34,64,.3); opacity: 0.8;" />
+        </div>
+        <div class="modal-row">
+          <div class="modal-field half">
+            <label>Sensor Type</label>
+            <select id="sensor-type">
+              <option value="temperature">Temperature (°C)</option>
+              <option value="vibration">Vibration (mm/s)</option>
+              <option value="pressure">Pressure (bar)</option>
+              <option value="speed">Speed (RPM)</option>
+              <option value="flow_rate">Flow Rate (m³/h)</option>
+              <option value="humidity">Humidity (%)</option>
+              <option value="gas_level">Gas Level (ppm)</option>
+            </select>
+          </div>
+          <div class="modal-field half">
+            <label>Alert Threshold</label>
+            <input type="number" id="sensor-threshold" placeholder="e.g. 120" />
+          </div>
+        </div>
+        <div class="modal-row">
+          <div class="modal-field half">
+            <label>Normal Range Min</label>
+            <input type="number" id="sensor-min" placeholder="e.g. 80" />
+          </div>
+          <div class="modal-field half">
+            <label>Normal Range Max</label>
+            <input type="number" id="sensor-max" placeholder="e.g. 100" />
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>Notes (optional)</label>
+          <textarea id="sensor-notes" rows="2" placeholder="Any additional details about this sensor..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-cancel" onclick="closeSensorModal()">Cancel</button>
+        <button class="modal-submit" onclick="submitSensor()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          Add Sensor
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
