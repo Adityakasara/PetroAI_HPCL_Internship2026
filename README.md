@@ -1,3 +1,13 @@
+---
+title: PetroAI
+emoji: 🛢️
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # PetroAI — HPCL Operations Intelligence
 
 An AI-powered operations and safety compliance assistant for the petroleum industry, built with Python (Flask) and a modern dark-themed web frontend.
