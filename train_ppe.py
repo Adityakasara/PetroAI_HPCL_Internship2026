@@ -125,7 +125,7 @@ def main():
             epochs=epochs,
             imgsz=128,
             batch=8,
-            workers=2,
+            workers=0,
             project="runs/detect",
             name="train_ppe"
         )

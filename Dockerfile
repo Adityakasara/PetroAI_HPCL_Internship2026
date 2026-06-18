@@ -35,6 +35,9 @@ RUN python generate_datasets.py && \
     python train_bot.py && \
     python train_ppe.py --quick
 
+# Grant full read/write permissions for Hugging Face's non-root container user
+RUN chmod -R 777 /app
+
 # Expose the port the app runs on
 EXPOSE 7860
 
