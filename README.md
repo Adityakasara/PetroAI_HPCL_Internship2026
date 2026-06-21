@@ -12,6 +12,8 @@ pinned: false
 
 An AI-powered operations and safety compliance assistant for the petroleum industry, built with Python (Flask) and a modern dark-themed web frontend.
 
+🚀 **Live Interactive Demo:** [PetroAI on Hugging Face Spaces](https://huggingface.co/spaces/45ttiana/petroai)
+
 ---
 
 ## How to Run the Application
