@@ -1,0 +1,31 @@
+<h1>Model Training &amp; Recalibration Pipelines</h1>
+<p>To avoid false alarms caused by seasonal changes or natural wear of machinery, the models must be recalibrated. PetroAI provides an automated recalibration endpoint `/api/machines/recalibrate` that fits new Isolation Forest models for all registered machines based on their current baseline sensor bounds.</p>
+<p>The training script `train_equipment.py` generates $120$ normal operational points for each machine using its individual sensor bounds. An Isolation Forest is fitted to this normal cluster:</p>
+
+<pre>
+def recalibrate_models():
+    machines = load_machines()
+    new_models = {}
+    for m in machines:
+      s = m["sensors"]
+      # Pull baseline bounds
+      t_bounds = (s["temperature"]["min"], s["temperature"]["max"])
+      v_bounds = (s["vibration"]["min"], s["vibration"]["max"])
+      p_bounds = (s["pressure"]["min"], s["pressure"]["max"])
+      s_bounds = (s["speed"]["min"], s["speed"]["max"])
+      
+      # Generate normal training points
+      temps = np.random.uniform(t_bounds[0], t_bounds[1], 120)
+      vibs = np.random.uniform(v_bounds[0], v_bounds[1], 120)
+      pres = np.random.uniform(p_bounds[0], p_bounds[1], 120)
+      spds = np.random.uniform(s_bounds[0], s_bounds[1], 120)
+      
+      X_normal = np.column_stack((temps, vibs, pres, spds))
+      model = IsolationForest(contamination=0.03, random_state=42)
+      model.fit(X_normal)
+      new_models[m["name"]] = model
+    
+    joblib.dump(new_models, "data/equipment_models.joblib")
+</pre>
+
+<p>This method allows engineers to adjust thresholds or baseline bounds in the UI and recalibrate the AI models in under 500ms, making the system highly adaptable to operational changes.</p>

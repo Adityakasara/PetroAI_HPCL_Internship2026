@@ -1,0 +1,10 @@
+<h1>Deep Learning: YOLOv8 Object Detection</h1>
+<p>The safety gear detection pipeline in PetroAI uses the <strong>YOLOv8 (You Only Look Once)</strong> deep learning architecture developed by Ultralytics. YOLOv8 is a state-of-the-art, single-stage object detector that processes images in a single forward pass, making it ideal for real-time edge applications.</p>
+<p>The YOLOv8 network consists of three main parts: (1) the Backbone (CSPDarknet53) which extracts feature maps at different scales; (2) the Neck (Path Aggregation Network / PANet) which fuses features from different layers; and (3) the Head, which uses an anchor-free split structure to predict bounding boxes and class probabilities independently.</p>
+<p>In the PetroAI pipeline, the model first detects human figures in the image using the base `yolov8n.pt` weight file trained on the COCO dataset (class index 0: 'person'). Once a worker is localized with a bounding box $(x_1, y_1, x_2, y_2)$, the system extracts their region of interest (ROI) and segments it into three operational zones:</p>
+<ul>
+  <li><strong>Head Zone:</strong> The top 18% of the bounding box height, where helmets are checked.</li>
+  <li><strong>Torso Zone:</strong> The middle 55% of the bounding box height, where safety vests are checked.</li>
+  <li><strong>Feet Zone:</strong> The bottom 15% of the bounding box height, where safety boots are checked.</li>
+</ul>
+<p>This spatial partitioning allows for robust compliance checks even when workers are close together or partially obscured.</p>

@@ -1,0 +1,25 @@
+<h1>Live Pricing Integration &amp; OPEC Shock Simulations</h1>
+<p>The Crude Advisor includes a market shock simulator, allowing users to model the impact of geopolitical events and OPEC policy decisions on Brent Crude prices. Users can select events like an OPEC production cut, oil field outages, or a global demand surge. The backend adjusts the pricing baseline using a stateful offset: `/api/crude/shock` endpoint.</p>
+
+<pre>
+@app.route('/api/crude/shock', methods=['POST'])
+def apply_crude_shock():
+    global crude_price_offset, crude_market_shock
+    data = request.json or {}
+    shock_type = data.get("shock_type")
+    
+    if shock_type == "opec_cut":
+        crude_price_offset = 8.50  # Price increases by $8.50/bbl
+        crude_market_shock = "OPEC+ Supply Cut (+8.50/bbl)"
+    elif shock_type == "outage":
+        crude_price_offset = 12.00 # Price increases by $12.00/bbl
+        crude_market_shock = "Refinery Outage (+12.00/bbl)"
+    elif shock_type == "recession":
+        crude_price_offset = -9.50 # Price drops by $9.50/bbl
+        crude_market_shock = "Global Recession (-9.50/bbl)"
+    else:
+        crude_price_offset = 0.0
+        crude_market_shock = None
+</pre>
+
+<p>When a shock is active, the backend shifts the Prophet forecast and historical pricing baseline. This allows procurement managers to run "what-if" scenarios and adjust their buying schedules before shock events occur.</p>

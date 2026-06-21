@@ -1,0 +1,20 @@
+<h1>Fallback Index: Local TF-IDF Vectorizer Design</h1>
+<p>Refinery IT systems often operate in offline environments or behind secure corporate firewalls with restricted internet access. To ensure continuous availability, PetroBot includes a local fallback search engine that does not require an external API key or internet connection.</p>
+<p>This fallback system uses a <strong>TF-IDF (Term Frequency-Inverse Document Frequency)</strong> vectorizer to construct vector representations of historical safety logs. Term similarity is evaluated using **Cosine Similarity**:</p>
+<pre>Cosine Similarity = (A &bull; B) / (||A|| &times; ||B||)</pre>
+<p>When a query is received, the vectorizer transforms the message and calculates its cosine similarity against the database matrix. The matching log with the highest score is returned as the answer. Below is the fallback routing logic:</p>
+
+<pre>
+# Vectorize user message and compute cosine similarities
+query_vec = vectorizer.transform([message])
+similarity = (tfidf_matrix * query_vec.T).toarray().flatten()
+best_idx = np.argmax(similarity)
+best_score = similarity[best_idx]
+
+if best_score > 0.15:
+    match_row = index_df.iloc[best_idx]
+    ans_text = f"Found matching historical safety inspection report (Score: {best_score:.2f}):<br>..."
+    return jsonify({"success": True, "answer": ans_text, "source": f"Safety Audit Log ({match_row['Log_ID']})"})
+</pre>
+
+<p>This fallback ensures that PetroBot remains functional and can search the database of OISD standard codes and safety audit logs even when offline.</p>

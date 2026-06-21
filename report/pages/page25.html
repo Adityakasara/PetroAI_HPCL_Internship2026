@@ -1,0 +1,11 @@
+<h1>UI Logic Analysis: script.js Controller</h1>
+<p>The frontend controller `script.js` manages page navigation, handles file uploads, queries backend APIs, and renders real-time charts. It uses a single-page application structure to avoid page reloads, providing a smooth user experience.</p>
+<p>The controller handles several tasks, including:</p>
+<ul>
+  <li><strong>Session Management:</strong> Stores authentication states in `sessionStorage` and intercepts unauthorized users, forcing them to the login screen.</li>
+  <li><strong>Polling Loops:</strong> Runs background intervals to update machine telemetry every 2 seconds (`fetchMachineHealth`) and dashboard alerts every 3 seconds (`fetchHomeSummary`).</li>
+  <li><strong>Canvas Drawing:</strong> Draws bounding boxes returned by the YOLOv8 API on an HTML5 canvas, scaling coordinates to match the display viewport.</li>
+  <li><strong>Chart Rendering:</strong> Creates Chart.js line charts for crude price trends, bar charts for weekly compliance, and inline sparklines for machinery anomaly scores.</li>
+</ul>
+
+<p>By delegating UI updates and animation loops to client-side JavaScript, the platform keeps CPU usage low on both the edge gateway and the client device.</p>

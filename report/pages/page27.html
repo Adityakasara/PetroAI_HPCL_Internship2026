@@ -1,0 +1,23 @@
+<h1>Containerization &amp; Deployment: Docker &amp; Hugging Face</h1>
+<p>To ensure portability and ease of deployment across HPCL's server environments, the PetroAI application is containerized using **Docker**. The project includes a `Dockerfile` and `docker-compose.yml` configuration.</p>
+<p>The `Dockerfile` uses a multi-stage build starting from a Python 3.9 slim base image. It installs system dependencies like OpenCV libraries (`libgl1-mesa-glx` and `libglib2.0-0`), copies the project files, installs python requirements, and exposes port 7860:</p>
+
+<pre>
+FROM python:3.9-slim
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    libgl1-mesa-glx \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+EXPOSE 7860
+CMD ["python", "server.py"]
+</pre>
+
+<p>The application is also deployed to <strong>Hugging Face Spaces</strong> (under the space `45ttiana/petroai`), running inside a secure Docker container, allowing stakeholders to access the demo app via a web browser.</p>

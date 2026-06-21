@@ -1,0 +1,11 @@
+<h1>Data Engineering: Synthetic Dataset Generation</h1>
+<p>Training machine learning models requires large, high-fidelity datasets. However, real refinery operational logs and incident photos are highly confidential and rarely available. To solve this, PetroAI includes `generate_datasets.py`, an automated data engineering script.</p>
+<p>The script programmatically constructs datasets of exactly <strong>14,447 records</strong> for each module, simulating realistic statistical distributions:</p>
+<ul>
+  <li><strong>Equipment Telemetry:</strong> Generates multi-variable time-series data containing normal operational values and synthetic failures (e.g. bearing wear, pump cavitation).</li>
+  <li><strong>Crude Pricing:</strong> Creates a historical pricing dataset for Brent Crude, incorporating seasonal trends, holidays, and price spikes.</li>
+  <li><strong>Safety Audit Logs:</strong> Generates a database of safety inspections, containing standard codes, compliance statuses, and safety ratings.</li>
+  <li><strong>PPE Image Datasets:</strong> Compiles a folder structure containing worker images and bounding box coordinate annotations in YOLO text format.</li>
+</ul>
+
+<p>Once generated, the datasets are zipped into archives (e.g. `PetroBot_Dataset.zip`) in the workspace, providing a self-contained environment for training the models from scratch.</p>

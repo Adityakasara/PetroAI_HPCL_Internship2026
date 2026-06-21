@@ -1,0 +1,9 @@
+<h1>Module 2: Computer Vision PPE Safety Compliance</h1>
+<p>Refinery environments present multiple physical hazards, making personal protective equipment (PPE) mandatory. PetroAI includes an automated <strong>PPE Safety</strong> compliance checker. This module processes images from safety cameras to verify that all workers wear safety helmets (hard hats), high-visibility vests, and safety boots.</p>
+
+<div class="figure-container">
+  <img src="images/ppe.png" alt="PPE Safety Check Screen">
+  <div class="figure-caption">Figure 14.1: PPE Safety Compliance scanner interface displaying bounding boxes, worker compliance rate, and gear checklist.</div>
+</div>
+
+<p>Workers can upload field photos or select demo images. The system detects personnel using a base YOLOv8 model, localizes their upper body, lower body, and feet zones, and applies custom HSV color detectors to verify the presence of neon safety vests and helmets. The system computes a compliance rate and generates a detailed checklist for each detected worker, helping safety officers quickly spot violations.</p>

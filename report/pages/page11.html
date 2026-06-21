@@ -1,0 +1,8 @@
+<h1>Machine Learning: Isolation Forest Mathematics</h1>
+<p>Refinery machinery anomalies are often complex and multi-dimensional, meaning that a single sensor may remain within normal bounds, but their combination indicates a critical fault. PetroAI implements the <strong>Isolation Forest</strong> algorithm, an unsupervised machine learning technique based on decision trees, specifically designed for anomaly detection.</p>
+<p>Unlike traditional methods that construct a model of normal data and look for deviations, Isolation Forest explicitly isolates anomalies. Because anomalies require fewer random splits to isolate from the rest of the dataset, they appear closer to the root of the decision trees.</p>
+<p>The path length $h(x)$ of a data point $x$ in an isolation tree is the number of edges $x$ traverses from the root to an external node. The average path length $c(n)$ for a dataset of size $n$ is calculated as:</p>
+<pre>c(n) = 2 &times; (ln(n - 1) + Euler's Constant) - (2 &times; (n - 1) / n)</pre>
+<p>Where Euler's constant is approximately $0.5772156649$. The anomaly score $s(x, n)$ for a sample $x$ is defined as:</p>
+<pre>s(x, n) = 2^(-E(h(x)) / c(n))</pre>
+<p>Where $E(h(x))$ is the expected path length across a forest of trees. If $s(x, n)$ is close to $1$, the point is classified as an anomaly. In PetroAI, a contamination factor of $0.03$ (3%) is used during calibration, ensuring that only true outliers trigger alarms.</p>

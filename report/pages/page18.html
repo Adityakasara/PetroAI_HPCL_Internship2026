@@ -1,0 +1,9 @@
+<h1>Module 3: Crude Advisor &amp; Procurement Optimization</h1>
+<p>Crude oil procurement represents the single largest operational cost for a refinery. Crude oil prices are highly volatile and influenced by OPEC production decisions, global demand, and geopolitical events. The <strong>Crude Advisor</strong> module helps procurement managers optimize purchasing decisions by forecasting prices and identifying buying windows.</p>
+
+<div class="figure-container">
+  <img src="images/crude.png" alt="Crude Oil Advisor">
+  <div class="figure-caption">Figure 18.1: Crude Oil Advisor dashboard displaying the procurement recommendation, price chart, and technical indicators.</div>
+</div>
+
+<p>The system fetches live market data for Brent Crude (ticker: `BZ=F`) using the `yfinance` library. It uses a Facebook Prophet model to forecast prices over a 7, 30, or 90-day horizon, complete with 80% confidence intervals. The Advisor generates clear buy/delay recommendations and calculates potential savings per cargo (typically 1.5 million barrels) based on projected price dips.</p>

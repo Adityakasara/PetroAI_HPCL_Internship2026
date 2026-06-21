@@ -1,0 +1,9 @@
+<h1>Module 4: PetroBot AI Safety Copilot</h1>
+<p>Refinery engineers and safety officers frequently need to reference safety standards during audits or maintenance operations. However, navigating OISD manuals and API inspection codes is time-consuming. PetroAI includes <strong>PetroBot</strong>, an AI-powered conversational assistant that provides instant access to these regulations.</p>
+
+<div class="figure-container">
+  <img src="images/petrobot.png" alt="PetroBot Conversational Interface">
+  <div class="figure-caption">Figure 21.1: PetroBot safety chat interface answering an OISD standard query using Gemini and local audit logs context.</div>
+</div>
+
+<p>PetroBot features a conversational chat bubble layout. Users can type questions or select from pre-filled safety prompts. The assistant queries the Google Gemini API using Retrieval-Augmented Generation (RAG) to incorporate local safety logs. If the Gemini API is offline or no key is provided, the system falls back to a local search index based on historical safety audit reports.</p>

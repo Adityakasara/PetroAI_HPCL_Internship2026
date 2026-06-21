@@ -1,0 +1,11 @@
+<h1>Core Script Walkthrough: server.py Orchestration</h1>
+<p>The backend application logic is contained in `server.py`, a comprehensive Flask application of over 1,900 lines of code. It orchestrates all machine learning models, manages persistent JSON databases, and serves static files. The script structure is organized into logical blocks:</p>
+
+<ul>
+  <li><strong>Setup and Decoders:</strong> Configures logging, decodes base64 demo images on startup, and sets paths for YOLOv8 and indexer models.</li>
+  <li><strong>Database Management:</strong> Uses thread-safe file locks (`db_lock`) to read and write to `data/machines.json`, ensuring data consistency during concurrent telemetry requests.</li>
+  <li><strong>Model Ingestion and Prediction:</strong> Loads the pre-trained Isolation Forest (`equipment_models.joblib`), YOLOv8 (`ppe_best.pt`), and Prophet (`crude_model.json`) models.</li>
+  <li><strong>API Endpoints:</strong> Exposes REST routes including `/api/machines`, `/api/safety/check`, `/api/crude`, and `/api/bot/ask`.</li>
+</ul>
+
+<p>The design of `server.py` separates model initialization from request processing, allowing the application to serve pages and predict anomalies with sub-second latency.</p>

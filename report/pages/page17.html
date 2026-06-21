@@ -1,0 +1,21 @@
+<h1>Training Workflow &amp; Loss Optimization for PPE</h1>
+<p>The training pipeline for the custom PPE model is implemented in `train_ppe.py`. It uses a synthetic dataset of worker photos, safety gear bounding boxes, and class labels. The training script implements data augmentation, learning rate scheduling, and multi-task loss optimization.</p>
+<p>The loss function used to train the YOLOv8 model is a combination of three loss components: Box Loss (for bounding box coordinates), Class Loss (for object classification), and DFL (Distribution Focal Loss for boundary regression):</p>
+<pre>Loss_Total = &lambda;_box &times; Loss_CIoU + &lambda;_cls &times; Loss_BCE + &lambda;_dfl &times; Loss_DFL</pre>
+<p>Where Complete Intersection over Union (CIoU) loss is used for bounding box alignment, and Binary Cross-Entropy (BCE) loss is used for class prediction. Below is the training execution loop:</p>
+
+<pre>
+# Initialize YOLOv8 model and run fine-tuning
+model = YOLO("yolov8n.pt")
+results = model.train(
+    data="data/ppe_dataset.yaml",
+    epochs=50,
+    imgsz=640,
+    batch=8,
+    device="cpu", # Default to CPU for portable local execution
+    project="runs/detect",
+    name="ppe_train"
+)
+</pre>
+
+<p>The script also supports a `--quick` flag which limits training to 1 epoch on a small subset, allowing developers to verify the training pipeline in under 2 minutes. The final trained weights are saved to `data/ppe_best.pt` for deployment.</p>

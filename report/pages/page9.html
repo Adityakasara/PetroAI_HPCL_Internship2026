@@ -1,0 +1,15 @@
+<h1>Technology Stack &amp; Hardware Configurations</h1>
+<p>The technology stack for PetroAI has been carefully selected to ensure rapid development, ease of deployment, compatibility with industrial edge devices, and robust performance under continuous load. The core languages utilized are Python for the backend and JavaScript for the frontend UI logic.</p>
+
+<h2>Software Tech Stack</h2>
+<ul>
+  <li><strong>Backend Framework:</strong> Flask 3.1.3 (providing RESTful endpoints and static file serving).</li>
+  <li><strong>Telemetry &amp; Statistics:</strong> scikit-learn 1.6.1 (Isolation Forest), Pandas 2.3.3, NumPy 2.0.2.</li>
+  <li><strong>Computer Vision:</strong> Ultralytics YOLOv8 (yolov8n.pt), OpenCV-Python 4.13.0.</li>
+  <li><strong>Predictive Analytics:</strong> Prophet 1.3.0 (Facebook Prophet time-series library), yfinance 1.2.0.</li>
+  <li><strong>Generative AI:</strong> Google GenerativeAI SDK (Gemini API with RAG fallback support).</li>
+  <li><strong>Frontend UI:</strong> HTML5, CSS3 (Vanilla Glassmorphism), Chart.js (version 4.x) for visualizations.</li>
+</ul>
+
+<h2>System Requirements</h2>
+<p>For deployment on a refinery edge gateway, the minimum hardware requirements are: (1) 4-Core CPU @ 2.0GHz, (2) 8 GB System RAM, and (3) an entry-level GPU (e.g. NVIDIA Jetson or T4) for real-time YOLOv8 video processing. On typical hardware, Flask endpoints return responses within 15ms, and image inference takes less than 80ms.</p>

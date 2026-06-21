@@ -1,0 +1,9 @@
+<h1>Module 1: Real-Time Equipment Health</h1>
+<p>The Machinery Health module is designed to monitor critical refinery assets—such as the <strong>LPG Pump B</strong>, the <strong>Vacuum Column</strong>, and <strong>Compressor C2</strong>. In refinery operations, machines are instrumented with sensors that measure physical variables including vibration (mm/s), operating temperature (°C), discharge pressure (bar), and rotational speed (RPM).</p>
+
+<div class="figure-container">
+  <img src="images/equipment.png" alt="Equipment Health Dashboard">
+  <div class="figure-caption">Figure 10.1: Equipment Health monitoring panel with Isolation Forest anomaly tags and real-time sensor sparklines.</div>
+</div>
+
+<p>The telemetry stream is simulated using a stateful random walk with temporal continuity, meaning that subsequent readings drift incrementally from the previous state rather than jumping erratically. If a machine's state is flagged as anomalous by the backend (e.g., due to an impending mechanical failure), the simulator forces values beyond the normal baseline bounds. The frontend renders these telemetry values, highlights breaches in red, and provides sparklines representing the 7-day anomaly index history.</p>

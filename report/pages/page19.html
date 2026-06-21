@@ -1,0 +1,9 @@
+<h1>Time-Series Modelling: Facebook Prophet Mathematics</h1>
+<p>To model crude oil prices, PetroAI implements <strong>Facebook Prophet</strong>, an additive regression model designed for forecasting time-series data that displays strong seasonal patterns and holiday effects. The model decomposes the time series $y(t)$ into three main components:</p>
+<pre>y(t) = g(t) + s(t) + h(t) + &epsilon;_t</pre>
+<p>Where $g(t)$ is the trend function modeling non-periodic changes, $s(t)$ represents seasonality (e.g. weekly and yearly cycles), $h(t)$ models the effects of holidays or special events, and $\epsilon_t$ is the error term representing random fluctuations (assumed to be normally distributed).</p>
+<p>Prophet models the trend $g(t)$ using a piecewise linear growth model with selection of changepoints. The trend is defined as:</p>
+<pre>g(t) = (g_0 + a(t)^T &delta;) &times; t + (m_0 + a(t)^T &gamma;)</pre>
+<p>Where $\delta$ represents the rate adjustments at changepoints, $a(t)$ is a binary vector indicating whether time $t$ is past each changepoint, and $\gamma$ is parameter adjustment to maintain continuity. Seasonality $s(t)$ is modeled using Fourier series to capture periodic effects:</p>
+<pre>s(t) = &Sigma; [ a_n &times; cos(2&pi;nt / P) + b_n &times; sin(2&pi;nt / P) ]</pre>
+<p>This formulation allows the model to handle missing data, changes in trend, and historical price anomalies, producing robust forecasts with clear confidence intervals.</p>

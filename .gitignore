@@ -12,3 +12,5 @@ Equipment_Health_Dataset/
 PPE_Safety_Dataset/
 PetroBot_Dataset/
 data/PPE_Safety_Dataset_Quick/
+node_modules/
+report/node_modules/

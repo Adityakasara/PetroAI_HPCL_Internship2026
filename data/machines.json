@@ -7,7 +7,7 @@
         "rul": "~30 days",
         "sensors": {
             "temperature": {
-                "val": 90.53,
+                "val": 91.06,
                 "unit": "\u00b0C",
                 "min": 80.0,
                 "max": 100.0,
@@ -16,7 +16,7 @@
                 "serial": "SN-TMP-1029"
             },
             "vibration": {
-                "val": 2.47,
+                "val": 2.55,
                 "unit": "mm/s",
                 "min": 1.5,
                 "max": 3.5,
@@ -34,7 +34,7 @@
                 "serial": "SN-PRS-9840"
             },
             "speed": {
-                "val": 2974,
+                "val": 2972,
                 "unit": "RPM",
                 "min": 2900.0,
                 "max": 3050.0,
@@ -52,7 +52,7 @@
         "rul": "~30 days",
         "sensors": {
             "temperature": {
-                "val": 100.72,
+                "val": 99.83,
                 "unit": "\u00b0C",
                 "min": 90.0,
                 "max": 110.0,
@@ -61,7 +61,7 @@
                 "serial": "SN-TMP-8839"
             },
             "vibration": {
-                "val": 1.76,
+                "val": 1.82,
                 "unit": "mm/s",
                 "min": 1.0,
                 "max": 2.5,
@@ -70,7 +70,7 @@
                 "serial": "SN-VIB-1092"
             },
             "pressure": {
-                "val": 8.96,
+                "val": 8.95,
                 "unit": "bar",
                 "min": 8.0,
                 "max": 10.0,
@@ -79,7 +79,7 @@
                 "serial": "SN-PRS-2281"
             },
             "speed": {
-                "val": 1454,
+                "val": 1445,
                 "unit": "RPM",
                 "min": 1400.0,
                 "max": 1500.0,
@@ -97,7 +97,7 @@
         "rul": "~1-2 days",
         "sensors": {
             "temperature": {
-                "val": 113.92,
+                "val": 114.35,
                 "unit": "\u00b0C",
                 "min": 85.0,
                 "max": 105.0,
@@ -106,7 +106,7 @@
                 "serial": "SN-TMP-4820"
             },
             "vibration": {
-                "val": 4.0,
+                "val": 5.52,
                 "unit": "mm/s",
                 "min": 1.2,
                 "max": 3.0,
@@ -124,7 +124,7 @@
                 "serial": "SN-PRS-1094"
             },
             "speed": {
-                "val": 2800,
+                "val": 2807,
                 "unit": "RPM",
                 "min": 2750.0,
                 "max": 2850.0,
@@ -142,7 +142,7 @@
         "rul": "~1-2 days",
         "sensors": {
             "temperature": {
-                "val": 98.29,
+                "val": 98.8,
                 "unit": "\u00b0C",
                 "min": 75.0,
                 "max": 85.0,
@@ -151,7 +151,7 @@
                 "serial": "SN-TMP-9941"
             },
             "vibration": {
-                "val": 4.89,
+                "val": 5.11,
                 "unit": "mm/s",
                 "min": 1.0,
                 "max": 2.2,
@@ -169,7 +169,7 @@
                 "serial": "SN-PRS-3029"
             },
             "speed": {
-                "val": 2985,
+                "val": 2981,
                 "unit": "RPM",
                 "min": 2950.0,
                 "max": 3020.0,
@@ -187,7 +187,7 @@
         "rul": "~1-2 days",
         "sensors": {
             "temperature": {
-                "val": 109.1,
+                "val": 109.07,
                 "unit": "\u00b0C",
                 "min": 85.0,
                 "max": 95.0,
@@ -196,7 +196,7 @@
                 "serial": "SN-TMP-4821"
             },
             "vibration": {
-                "val": 3.54,
+                "val": 4.31,
                 "unit": "mm/s",
                 "min": 0.8,
                 "max": 1.8,
@@ -205,7 +205,7 @@
                 "serial": "SN-VIB-9920"
             },
             "pressure": {
-                "val": 3.5,
+                "val": 3.49,
                 "unit": "bar",
                 "min": 3.2,
                 "max": 3.8,
@@ -214,7 +214,7 @@
                 "serial": "SN-PRS-8819"
             },
             "speed": {
-                "val": 3007,
+                "val": 3005,
                 "unit": "RPM",
                 "min": 2980.0,
                 "max": 3030.0,
@@ -232,7 +232,7 @@
         "rul": "~1-2 days",
         "sensors": {
             "temperature": {
-                "val": 128.1,
+                "val": 128.13,
                 "unit": "\u00b0C",
                 "min": 90.0,
                 "max": 150.0,
@@ -241,7 +241,7 @@
                 "serial": "SN-TEM-9540"
             },
             "vibration": {
-                "val": 4.72,
+                "val": 5.03,
                 "unit": "mm/s",
                 "min": 1.5,
                 "max": 2.6,
@@ -250,7 +250,7 @@
                 "serial": "SN-VIB-2241"
             },
             "pressure": {
-                "val": 6.05,
+                "val": 6.03,
                 "unit": "bar",
                 "min": 5.8,
                 "max": 6.3,
@@ -259,7 +259,7 @@
                 "serial": "SN-PRS-4482"
             },
             "speed": {
-                "val": 2755,
+                "val": 2752,
                 "unit": "RPM",
                 "min": 2700.0,
                 "max": 2800.0,

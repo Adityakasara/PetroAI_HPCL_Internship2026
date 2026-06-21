@@ -1,0 +1,31 @@
+<h1>Backend Implementation: Anomaly Detection APIs</h1>
+<p>The `/api/machines` route in `server.py` implements the core telemetry ingestion and Isolation Forest scoring logic. It simulates continuous sensor drift, applies threshold rules, and computes the dynamic health score using the pre-trained model. Below is the primary scoring and telemetry loop:</p>
+
+<pre>
+# Evaluate current sensors against thresholds to determine machine state
+anomaly_count = 0
+critical_count = 0
+
+for s_name, s_info in m["sensors"].items():
+    val = s_info["val"]
+    thresh = s_info.get("threshold")
+    if thresh is not None and s_name in ["temperature", "vibration"]:
+        if val >= thresh:
+            critical_count += 1
+        elif val >= thresh * 0.85:
+            anomaly_count += 1
+
+# Standard Isolation Forest prediction (based on 4 core dimensions)
+model = machine_models.get(name)
+if model is not None:
+    current_x = np.array([[s["temperature"]["val"], s["vibration"]["val"], s["pressure"]["val"], s["speed"]["val"]]])
+    pred = model.predict(current_x)[0]
+    decision_score = model.decision_function(current_x)[0]
+    
+    if pred == 1:
+        health_score = int(85 + (decision_score * 80))
+    else:
+        health_score = int(60 + (decision_score * 120))
+</pre>
+
+<p>This implementation ensures that threshold violations on key variables immediately trigger a status change, while subtle, multi-variable changes are caught by the Isolation Forest's decision boundary and reflected in the overall health score (ranging from 15% to 99%).</p>

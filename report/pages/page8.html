@@ -1,0 +1,9 @@
+<h1>Platform System Architecture Design</h1>
+<p>The PetroAI platform is built on a service-oriented single-page architecture designed for real-time response and edge deployment. The system consists of three main tiers: the Edge Simulator/Telemetry layer, the Python Flask Backend API, and the Responsive HTML5/JS Dashboard. The data flow represents a closed-loop system where machine learning models analyze operational streams and output compliance metrics.</p>
+
+<div class="figure-container">
+  <img src="images/home.png" alt="PetroAI Dashboard Summary">
+  <div class="figure-caption">Figure 8.1: PetroAI Unified Operations Dashboard (Home Screen) featuring urgent alerts and plant operational gauges.</div>
+</div>
+
+<p>The Flask server acts as the central orchestrator. It manages the continuous telemetry random-walk generator, feeds the data to pre-trained Isolation Forest anomaly detectors, runs YOLOv8 inference on uploaded safety photos, and queries the Prophet model for crude price projections. All model outputs are exposed via RESTful JSON endpoints, which the frontend script queries periodically to render the interface.</p>

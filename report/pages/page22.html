@@ -1,0 +1,20 @@
+<h1>Generative AI: Gemini RAG Flow &amp; Safety Prompting</h1>
+<p>The core conversational engine of PetroBot uses the <strong>Google Gemini API</strong> (with model candidates like `gemini-1.5-flash` and `gemini-pro`). To ensure the chatbot provides accurate, plant-specific answers, the system uses a **Retrieval-Augmented Generation (RAG)** architecture.</p>
+<p>When a user submits a query, the backend first searches the local safety audit logs database to retrieve the top 3 most relevant historical reports. These logs are formatted into a context block and appended to the prompt sent to Gemini:</p>
+
+<pre>
+model = genai.GenerativeModel(
+    model_name="gemini-1.5-flash",
+    system_instruction=(
+        "You are PetroBot, an expert AI safety and operations assistant for HPCL petroleum refineries. "
+        "You have deep knowledge of OISD (Oil Industry Safety Directorate) standards and API inspection standards. "
+        "Provide clear, direct, and non-jargon answers in plain English. Cite specific OISD standards "
+        "(like OISD-118, 141, 116, 105) or API standards (API 510, 570) to support your claims. "
+        "Maintain a highly professional, humanly crafted, warm, and helpful tone."
+    )
+)
+full_prompt = f"Use the following relevant historical safety logs to help answer the query:\n{context_str}\n\nQuery: {message}"
+response = model.generate_content(full_prompt)
+</pre>
+
+<p>This prompting strategy guides the LLM to generate responses that are both technically accurate and grounded in the refinery's operational history.</p>

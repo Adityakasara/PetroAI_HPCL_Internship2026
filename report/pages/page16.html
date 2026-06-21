@@ -1,0 +1,40 @@
+<h1>Color Diagnostics: Custom HSV Hue Heuristics</h1>
+<p>To identify safety helmets and high-visibility vests within the segmented worker zones, PetroAI uses a combination of YOLOv8 object detection and custom <strong>HSV (Hue, Saturation, Value)</strong> color diagnostics. The HSV color space is preferred over RGB because it separates color information (hue) from brightness and shading, making it highly robust under varying lighting conditions in a refinery.</p>
+<p>The system converts the cropped ROI zones into HSV and applies binary threshold masks to detect the presence of standard safety colors. The defined color bounds are:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Gear Item</th>
+      <th>Color Targets</th>
+      <th>HSV Hue Range</th>
+      <th>Saturation Range</th>
+      <th>Value Range</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Safety Helmet</strong></td>
+      <td>Yellow / White / Yellow-Orange</td>
+      <td>10 &ndash; 34</td>
+      <td>50 &ndash; 255</td>
+      <td>70 &ndash; 255</td>
+    </tr>
+    <tr>
+      <td><strong>Safety Vest (Orange)</strong></td>
+      <td>High-Vis Orange / Neon Red</td>
+      <td>0 &ndash; 12 and 170 &ndash; 180</td>
+      <td>100 &ndash; 255</td>
+      <td>80 &ndash; 255</td>
+    </tr>
+    <tr>
+      <td><strong>Safety Vest (Yellow)</strong></td>
+      <td>High-Vis Neon Green-Yellow</td>
+      <td>25 &ndash; 45</td>
+      <td>80 &ndash; 255</td>
+      <td>90 &ndash; 255</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For each zone, the system calculates the percentage of pixels that fall within the mask. If the pixel ratio exceeds a threshold (e.g. 3.5% for helmets, 8.0% for vests), the item is flagged as present. This hybrid approach prevents false positives caused by background colors and allows the system to identify the color of the safety gear worn by each worker.</p>
