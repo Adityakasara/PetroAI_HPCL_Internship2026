@@ -81,6 +81,38 @@ The application will launch locally at `http://localhost:5001`. Open this addres
 
 ---
 
+## Features Showcase & Screenshots
+
+### 1. Main Dashboard
+Overview dashboard showing plant status, active alert monitoring logs, and real-time operational gauges.
+![Main Dashboard](report/images/home.png)
+
+---
+
+### 2. Equipment Health (Unsupervised Anomaly Detection)
+Streams real-time telemetry feeds (vibration, temperature, pressure, speed) and flags anomalous behavior using an unsupervised Isolation Forest model.
+![Equipment Health](report/images/equipment.png)
+
+---
+
+### 3. PPE Safety Compliance (Computer Vision)
+Uses a custom YOLOv8 model combined with HSV color masks to audit workers for safety gear (helmets, high-visibility vests) in real-time.
+![PPE Safety](report/images/ppe.png)
+
+---
+
+### 4. Crude Advisor (Time-Series Forecasting)
+Integrates live Brent oil prices with Facebook Prophet to forecast pricing trends and simulate macroeconomic geopolitical market shock events.
+![Crude Advisor](report/images/crude.png)
+
+---
+
+### 5. PetroBot (AI Regulations Chatbot)
+Retrieval-Augmented Generation (RAG) assistant powered by Google Gemini, querying OISD safety standards with a local TF-IDF index fallback.
+![PetroBot](report/images/petrobot.png)
+
+---
+
 ## Getting a Gemini API Key (for PetroBot)
 1. Go to [aistudio.google.com](https://aistudio.google.com) and sign in.
 2. Click "Get API key" → "Create API key".
